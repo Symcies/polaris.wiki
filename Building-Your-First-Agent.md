@@ -26,7 +26,7 @@ The first step is to define the agent like so:
 ```cpp
 using namespace polaris;
 
-// you can also just use the macro "implementation" before struct to get the same behavior
+// you can also just use the macro "implementation" before struct to get the same text
 template<typename MasterType,typename InheritanceList = NULLTYPELIST>
 struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Object>
 {
