@@ -4,7 +4,7 @@ Begin by opening the Visual Studio solution produced at [Getting Started](https:
 
 Next, under the "apps" filter - go to the Test_Application and open Test.cpp, you should see the following
 
-'''cpp
+```cpp
 #include "Core\Core.h"
 
 using namespace polaris;
@@ -16,4 +16,4 @@ struct MasterType
 int main()
 {
 }
-'''
+```
