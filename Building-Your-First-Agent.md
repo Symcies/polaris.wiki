@@ -110,7 +110,6 @@ using namespace polaris;
 template<typename MasterType,typename InheritanceList = NULLTYPELIST>
 struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Object>
 {
-	// you can also use declare_event(EVENT_NAME) if you forget the signature
 	static void Talk(Agent* _this,Event_Response& response)
 	{
 		cout << "My name is: " << _this->_name << "; the current iteration is: " << iteration() << endl;
@@ -126,7 +125,6 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 		Load_Event(&Talk,0,0);
 	}
 
-	// we prefer member variables to be prefixed with an underscore
 	string _name;
 };
 
@@ -159,7 +157,6 @@ using namespace polaris;
 template<typename MasterType,typename InheritanceList = NULLTYPELIST>
 struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Object>
 {
-	// you can also use declare_event(EVENT_NAME) if you forget the signature
 	static void Talk(Agent* _this,Event_Response& response)
 	{
 		cout << "My name is: " << _this->_name << "; the current iteration is: " << iteration() << endl;
@@ -175,7 +172,6 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 		Load_Event(&Talk,0,0);
 	}
 
-	// we prefer member variables to be prefixed with an underscore
 	string _name;
 };
 
@@ -220,7 +216,6 @@ using namespace polaris;
 template<typename MasterType,typename InheritanceList = NULLTYPELIST>
 struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Object>
 {
-	// you can also use declare_event(EVENT_NAME) if you forget the signature
 	static void Talk(Agent* _this,Event_Response& response)
 	{
 		cout << "My name is: " << _this->_name << "; the current iteration is: " << iteration() << endl;
@@ -236,7 +231,6 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 		Load_Event(&Talk,0,0);
 	}
 
-	// we prefer member variables to be prefixed with an underscore
 	string _name;
 };
 
