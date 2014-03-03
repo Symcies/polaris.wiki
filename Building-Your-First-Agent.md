@@ -18,6 +18,7 @@ int main()
 }
 ```
 
+####Defining The Agent
 So, what we intend to accomplish is to create 2 simple agents which says their name and the current iteration.
 
 The first step is to define the agent like so:
@@ -49,6 +50,7 @@ There are already some unconventional things which we will cover briefly:
  * Polaris objects know their full identity at compile time, this is tracked in the type "InheritanceList" and communicated to the Polaris_Component by using the **INHERIT()** macro
  * What type of POLARIS object, in this case an Execution_Object because we want it to have event scheduling
 
+####Adding Behavior
 So, the next step is to add our behavior
 
 ```cpp
@@ -97,6 +99,7 @@ Our event function does what we said we wanted it to do, the person will say the
 
 The primary way for an agent to schedule themselves for the future is through the use of the Event_Response structure. This structure is set to go next at iteration = iteration()+1 and sub_iteration = sub_iteration().
 
+####Set Up the Simulation
 Now that we have set up our agent, it is time to set up the simulation.
 
 ```cpp
@@ -203,6 +206,8 @@ int main()
 The first thing to point out is that we have started making use of MasterType. Many POLARIS objects are very interested in the type of things, to keep them all straight and to make sure agent_type means the same thing throughout the simulation we log them in the MasterType and make reference to them.
 
 POLARIS objects should be allocated using the POLARIS-specific global Allocate function. The Allocate function mainly wants to know what type of thing to allocate (in this case MT::agent_type). Notice that Allocate can also take a universally unique id (uuid) for this object when it is allocated - Bob is 1 and Sally is 2. This enrolls the agent into a directory which allows it to be accessible from anywhere in the code through the use of its' uuid. Also note that allocate only takes one argument - constructors which are not default constructors are not supported for POLARIS objects at this time.
+
+####Run The Simulation
 
 Finally, we can complete our simulation code and run it.
 
