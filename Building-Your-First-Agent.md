@@ -25,6 +25,7 @@ The first step is to define the agent like so:
 ```cpp
 using namespace polaris;
 
+// you can also just use the macro "implementation" before struct to get the same behavior
 template<typename MasterType,typename InheritanceList = NULLTYPELIST>
 struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Object>
 {
@@ -49,5 +50,54 @@ There are already some unconventional things which we will cover briefly:
  * What type of POLARIS object, in this case an Execution_Object because we want it to have event scheduling
 
 So, the next step is to add our behavior
+
+```cpp
+#include "Core\Core.h"
+
+using namespace polaris;
+
+template<typename MasterType,typename InheritanceList = NULLTYPELIST>
+struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Object>
+{
+	// you can also use declare_event(EVENT_NAME) if you forget the signature
+	static void Talk(Agent* _this,Event_Response& response)
+	{
+		cout << "My name is: " << _name << " the current iteration is: " << iteration() << endl;
+
+		response.next._iteration = iteration() + 1;
+		response.next._sub_iteration = 0;
+	}
+
+	void Setup(string& name)
+	{
+		_name = name;
+
+		Load_Event(&Talk,0,0);
+	}
+
+	// we prefer member variables to be prefixed with an underscore
+	string _name;
+};
+
+struct MasterType
+{
+};
+
+int main()
+{
+
+}
+```
+
+Here we have a setup method and an event function. All events use the same signature - they return void and take as parameters pointer to the class and a reference to the specialized structure Event_Response.
+
+The setup function loads the event into the execution engine and specifies the first iteration and sub-iteration it will be executed. Polaris commonly uses iteration to denote a clock ticking and sub-iteration to differentiate the different events which may occur during that clock tick. In this case the agent will go on the first iteration and the first sub-iteration (0,0).
+
+Our event function does what we said we wanted it to do, the person will say their name and what the current iteration is. The iteration is one of several global variables available, accessible through getter functions.
+
+The primary way for an agent to schedule themselves for the future is through the use of the Event_Response structure. This structure is set to go next at iteration = iteration()+1 and sub_iteration = sub_iteration().
+
+Now that we have set up our agent, it is time to set up the simulation.
+
 
 
