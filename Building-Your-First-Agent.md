@@ -43,10 +43,10 @@ int main()
 ```
 
 There are already some unconventional things which we will cover briefly:
-* MasterType is a directory of sorts which gives all Polaris Components to all other Polaris Components at compile time
+* *MasterType* is a directory of sorts which gives all Polaris Components to all other Polaris Components at compile time
 * In order to get the event scheduling mechanisms, you need to inherit from Polaris_Component
 * Polaris_Component is a template class which wants to know:
- * What the MasterType is
+ * What the *MasterType* is
  * Polaris objects know their full identity at compile time, this is tracked in the type "InheritanceList" and communicated to the Polaris_Component by using the **INHERIT()** macro
  * What type of POLARIS object, in this case an Execution_Object because we want it to have event scheduling
 
@@ -200,7 +200,7 @@ int main()
 }
 ```
 
-The first thing to point out is that we have started making use of MasterType. Many POLARIS objects are very interested in the type of things, to keep them all straight and to make sure agent_type means the same thing throughout the simulation we log them in the MasterType and make reference to them.
+The first thing to point out is that we have started making use of *MasterType*. Many POLARIS objects are very interested in what types things are, to keep them all straight and to make sure agent_type means the same thing throughout the simulation we log them in the *MasterType* and make reference to them.
 
 POLARIS objects should be allocated using the POLARIS-specific global Allocate function. The Allocate function mainly wants to know what type of thing to allocate (in this case MT::agent_type). Notice that Allocate can also take a universally unique id (uuid) for this object when it is allocated - Bob is 1 and Sally is 2. This enrolls the agent into a directory which allows it to be accessible from anywhere in the code through the use of its' uuid. Also note that allocate only takes one argument - constructors which are not default constructors are not supported for POLARIS objects at this time.
 
