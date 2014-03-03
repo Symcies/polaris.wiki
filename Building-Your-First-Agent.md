@@ -288,34 +288,34 @@ Run the batch file and if everything went as planned we can see the desired outp
 
 ```
 My name is: Bob; the current iteration is: 0
-Found Sally: Sally
+Found: Sally
 My name is: Sally; the current iteration is: 0
 My name is: Bob; the current iteration is: 1
-Found Sally: Sally
+Found: Sally
 My name is: Sally; the current iteration is: 1
 My name is: Bob; the current iteration is: 2
-Found Sally: Sally
+Found: Sally
 My name is: Sally; the current iteration is: 2
 My name is: Bob; the current iteration is: 3
-Found Sally: Sally
+Found: Sally
 My name is: Sally; the current iteration is: 3
 My name is: Bob; the current iteration is: 4
-Found Sally: Sally
+Found: Sally
 My name is: Sally; the current iteration is: 4
 My name is: Bob; the current iteration is: 5
-Found Sally: Sally
+Found: Sally
 My name is: Sally; the current iteration is: 5
 My name is: Bob; the current iteration is: 6
-Found Sally: Sally
+Found: Sally
 My name is: Sally; the current iteration is: 6
 My name is: Bob; the current iteration is: 7
-Found Sally: Sally
+Found: Sally
 My name is: Sally; the current iteration is: 7
 My name is: Bob; the current iteration is: 8
-Found Sally: Sally
+Found: Sally
 My name is: Sally; the current iteration is: 8
 My name is: Bob; the current iteration is: 9
-Found Sally: Sally
+Found: Sally
 My name is: Sally; the current iteration is: 9
 Press any key to continue . . .
 ```
