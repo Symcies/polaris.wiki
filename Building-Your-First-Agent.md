@@ -62,7 +62,7 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 	// you can also use declare_event(EVENT_NAME) if you forget the signature
 	static void Talk(Agent* _this,Event_Response& response)
 	{
-		cout << "My name is: " << _name << " the current iteration is: " << iteration() << endl;
+		cout << "My name is: " << _this->_name << " the current iteration is: " << iteration() << endl;
 
 		response.next._iteration = iteration() + 1;
 		response.next._sub_iteration = 0;
@@ -93,7 +93,7 @@ Here we have a setup method and an event function. All events use the same signa
 
 The setup function loads the event into the execution engine and specifies the first iteration and sub-iteration it will be executed. Polaris commonly uses iteration to denote a clock ticking and sub-iteration to differentiate the different events which may occur during that clock tick. In this case the agent will go on the first iteration and the first sub-iteration (0,0).
 
-Our event function does what we said we wanted it to do, the person will say their name and what the current iteration is. The iteration is one of several global variables available, accessible through getter functions.
+Our event function does what we said we wanted it to do, the person will say their name and what the current iteration is. Notice that since this is a static function we don't have an implicit "this", however POLARIS makes sure to supply that information in the _this variable. The iteration is one of several global variables available, accessible through getter functions.
 
 The primary way for an agent to schedule themselves for the future is through the use of the Event_Response structure. This structure is set to go next at iteration = iteration()+1 and sub_iteration = sub_iteration().
 
@@ -110,7 +110,7 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 	// you can also use declare_event(EVENT_NAME) if you forget the signature
 	static void Talk(Agent* _this,Event_Response& response)
 	{
-		cout << "My name is: " << _name << " the current iteration is: " << iteration() << endl;
+		cout << "My name is: " << _this->_name << " the current iteration is: " << iteration() << endl;
 
 		response.next._iteration = iteration() + 1;
 		response.next._sub_iteration = sub_iteration();
@@ -145,7 +145,7 @@ int main()
 
 Setting up the simulation is fairly straightforward; before the simulation can be set up, Core needs to know a few details. The main relevant ones are how many threads to use and how many iterations to perform. Here we will use a default single threaded configuration which will run for 10 iterations. The configuration information is passed along through the use of the **INITIALIZE_SIMULATION()** macro.
 
-Next, we should make our agents.
+Next, we should make our two agents, Bob and Sally.
 
 ```cpp
 #include "Core\Core.h"
@@ -158,7 +158,7 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 	// you can also use declare_event(EVENT_NAME) if you forget the signature
 	static void Talk(Agent* _this,Event_Response& response)
 	{
-		cout << "My name is: " << _name << " the current iteration is: " << iteration() << endl;
+		cout << "My name is: " << _this->_name << " the current iteration is: " << iteration() << endl;
 
 		response.next._iteration = iteration() + 1;
 		response.next._sub_iteration = sub_iteration();
@@ -189,13 +189,82 @@ int main()
 	// initialize the run environment
 	INITIALIZE_SIMULATION(cfg);
 
-	MasterType::agent_type* bob = Allocate< MasterType::agent_type >(1);
+	// the MT macro is short-hand for MasterType
+	MT::agent_type* bob = Allocate< MT::agent_type >(1);
 
 	bob->Setup(string("Bob"));
 
-	MasterType::agent_type* sally = Allocate< MasterType::agent_type >(2);
+	MT::agent_type* sally = Allocate< MT::agent_type >(2);
 	
 	sally->Setup(string("Sally"));
 }
 ```
+
+The first thing to point out is that we have started making use of MasterType. Many POLARIS objects are very interested in the type of things, to keep them all straight and to make sure agent_type means the same thing throughout the simulation we log them in the MasterType and make reference to them.
+
+POLARIS objects should be allocated using the POLARIS-specific global Allocate function. The Allocate function mainly wants to know what type of thing to allocate (in this case MT::agent_type). Notice that Allocate can also take a universally unique id (uuid) for this object when it is allocated - Bob is 1 and Sally is 2. This enrolls the agent into a directory which allows it to be accessible from anywhere in the code through the use of its' uuid. Also note that allocate only takes one argument - constructors which are not default constructors are not supported for POLARIS objects at this time.
+
+Finally, we can complete our simulation code and run it.
+
+```cpp
+#include "Core\Core.h"
+
+using namespace polaris;
+
+template<typename MasterType,typename InheritanceList = NULLTYPELIST>
+struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Object>
+{
+	// you can also use declare_event(EVENT_NAME) if you forget the signature
+	static void Talk(Agent* _this,Event_Response& response)
+	{
+		cout << "My name is: " << _this->_name << " the current iteration is: " << iteration() << endl;
+
+		response.next._iteration = iteration() + 1;
+		response.next._sub_iteration = sub_iteration();
+	}
+
+	void Setup(string& name)
+	{
+		_name = name;
+
+		Load_Event(&Talk,0,0);
+	}
+
+	// we prefer member variables to be prefixed with an underscore
+	string _name;
+};
+
+struct MasterType
+{
+	typedef Agent<MasterType> agent_type;
+};
+
+int main()
+{
+	// Simulation configuration is used to set the run parameters for the program
+	Simulation_Configuration cfg;
+	// use this to set up a single-threaded run, specifying the number of iterations and threads to use
+	cfg.Single_Threaded_Setup(10);
+	// initialize the run environment
+	INITIALIZE_SIMULATION(cfg);
+
+	// the MT macro is short-hand for MasterType
+	MT::agent_type* bob = Allocate< MT::agent_type >(1);
+
+	bob->Setup(string("Bob"));
+
+	MT::agent_type* sally = Allocate< MT::agent_type >(2);
+	
+	sally->Setup(string("Sally"));
+
+	START();
+
+	TERMINATE_SIMULATION();
+}
+```
+
+If everything went as planned we can see the desired output:
+
+
+
 
