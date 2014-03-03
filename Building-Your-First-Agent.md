@@ -62,7 +62,7 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 	// you can also use declare_event(EVENT_NAME) if you forget the signature
 	static void Talk(Agent* _this,Event_Response& response)
 	{
-		cout << "My name is: " << _this->_name << " the current iteration is: " << iteration() << endl;
+		cout << "My name is: " << _this->_name << "; the current iteration is: " << iteration() << endl;
 
 		response.next._iteration = iteration() + 1;
 		response.next._sub_iteration = 0;
@@ -110,7 +110,7 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 	// you can also use declare_event(EVENT_NAME) if you forget the signature
 	static void Talk(Agent* _this,Event_Response& response)
 	{
-		cout << "My name is: " << _this->_name << " the current iteration is: " << iteration() << endl;
+		cout << "My name is: " << _this->_name << "; the current iteration is: " << iteration() << endl;
 
 		response.next._iteration = iteration() + 1;
 		response.next._sub_iteration = sub_iteration();
@@ -158,7 +158,7 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 	// you can also use declare_event(EVENT_NAME) if you forget the signature
 	static void Talk(Agent* _this,Event_Response& response)
 	{
-		cout << "My name is: " << _this->_name << " the current iteration is: " << iteration() << endl;
+		cout << "My name is: " << _this->_name << "; the current iteration is: " << iteration() << endl;
 
 		response.next._iteration = iteration() + 1;
 		response.next._sub_iteration = sub_iteration();
@@ -217,7 +217,7 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 	// you can also use declare_event(EVENT_NAME) if you forget the signature
 	static void Talk(Agent* _this,Event_Response& response)
 	{
-		cout << "My name is: " << _this->_name << " the current iteration is: " << iteration() << endl;
+		cout << "My name is: " << _this->_name << "; the current iteration is: " << iteration() << endl;
 
 		response.next._iteration = iteration() + 1;
 		response.next._sub_iteration = sub_iteration();
@@ -280,28 +280,29 @@ pause
 Run the batch file and if everything went as planned we can see the desired output:
 
 ```
-My name is: Bob the current iteration is: 0
-My name is: Sally the current iteration is: 0
-My name is: Bob the current iteration is: 1
-My name is: Sally the current iteration is: 1
-My name is: Bob the current iteration is: 2
-My name is: Sally the current iteration is: 2
-My name is: Bob the current iteration is: 3
-My name is: Sally the current iteration is: 3
-My name is: Bob the current iteration is: 4
-My name is: Sally the current iteration is: 4
-My name is: Bob the current iteration is: 5
-My name is: Sally the current iteration is: 5
-My name is: Bob the current iteration is: 6
-My name is: Sally the current iteration is: 6
-My name is: Bob the current iteration is: 7
-My name is: Sally the current iteration is: 7
-My name is: Bob the current iteration is: 8
-My name is: Sally the current iteration is: 8
-My name is: Bob the current iteration is: 9
-My name is: Sally the current iteration is: 9
+My name is: Bob; the current iteration is: 0
+My name is: Sally; the current iteration is: 0
+My name is: Bob; the current iteration is: 1
+My name is: Sally; the current iteration is: 1
+My name is: Bob; the current iteration is: 2
+My name is: Sally; the current iteration is: 2
+My name is: Bob; the current iteration is: 3
+My name is: Sally; the current iteration is: 3
+My name is: Bob; the current iteration is: 4
+My name is: Sally; the current iteration is: 4
+My name is: Bob; the current iteration is: 5
+My name is: Sally; the current iteration is: 5
+My name is: Bob; the current iteration is: 6
+My name is: Sally; the current iteration is: 6
+My name is: Bob; the current iteration is: 7
+My name is: Sally; the current iteration is: 7
+My name is: Bob; the current iteration is: 8
+My name is: Sally; the current iteration is: 8
+My name is: Bob; the current iteration is: 9
+My name is: Sally; the current iteration is: 9
 Press any key to continue . . .
 ```
+
 
 
 
