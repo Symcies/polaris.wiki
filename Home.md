@@ -1,6 +1,6 @@
 Welcome to the POLARIS wiki!
 
-###First Steps
+####First Steps
 
 [Getting Started](https://github.com/anl-tracc/polaris/wiki/Getting Started)
 
