@@ -45,7 +45,7 @@ There are already some unconventional things which we will cover briefly:
 * In order to get the event scheduling mechanisms, you need to inherit from Polaris_Component
 * Polaris_Component is a template class which wants to know:
  * What the MasterType is
- * Polaris objects know their full identity at compile time, this is communicated by using the INHERIT() macro
+ * Polaris objects know their full identity at compile time, this is tracked in the type "InheritanceList" and communicated to the Polaris_Component by using the INHERIT() macro
  * What type of POLARIS object, in this case an Execution_Object because we want it to have event scheduling
 
 So, the next step is to add our behavior
