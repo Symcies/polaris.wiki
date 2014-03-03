@@ -182,11 +182,8 @@ struct MasterType
 
 int main()
 {
-	// Simulation configuration is used to set the run parameters for the program
 	Simulation_Configuration cfg;
-	// use this to set up a single-threaded run, specifying the number of iterations and threads to use
 	cfg.Single_Threaded_Setup(10);
-	// initialize the run environment
 	INITIALIZE_SIMULATION(cfg);
 
 	// the MT macro is short-hand for MasterType
@@ -241,14 +238,10 @@ struct MasterType
 
 int main()
 {
-	// Simulation configuration is used to set the run parameters for the program
 	Simulation_Configuration cfg;
-	// use this to set up a single-threaded run, specifying the number of iterations and threads to use
 	cfg.Single_Threaded_Setup(10);
-	// initialize the run environment
 	INITIALIZE_SIMULATION(cfg);
 
-	// the MT macro is short-hand for MasterType
 	MT::agent_type* bob = Allocate< MT::agent_type >(1);
 
 	bob->Setup(string("Bob"));
