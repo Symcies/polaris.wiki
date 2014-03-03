@@ -263,7 +263,45 @@ int main()
 }
 ```
 
-If everything went as planned we can see the desired output:
+Next we can compile. The output executable is located in the build\bin\CONFIGURATION within the build folder. POLARIS depends on a number of dlls which need to be known, so before we can run, it is usually handy to create a quick batch shell which shows where the dependencies are located - here is the one I use from the bin directory:
+
+```batch
+@echo off
+set PATH=C:/opt/polarisdeps/gperftools-2.1/Release;%PATH%
+set PATH=C:/opt/polarisdeps/gperftools-2.1/Debug;%PATH%
+set PATH=C:/opt/polarisdeps/libodb-2.2.2/libodb-sqlite-2.2.0/etc/sqlite/bin64;%PATH%
+set PATH=C:/opt/polarisdeps/libodb-2.2.2/libodb-sqlite-2.2.0/bin64;%PATH%
+set PATH=C:/opt/polarisdeps/libodb-2.2.2/bin64;%PATH%
+cd Debug
+Test_Application.exe
+pause
+```
+ 
+Run the batch file and if everything went as planned we can see the desired output:
+
+```
+My name is: Bob the current iteration is: 0
+My name is: Sally the current iteration is: 0
+My name is: Bob the current iteration is: 1
+My name is: Sally the current iteration is: 1
+My name is: Bob the current iteration is: 2
+My name is: Sally the current iteration is: 2
+My name is: Bob the current iteration is: 3
+My name is: Sally the current iteration is: 3
+My name is: Bob the current iteration is: 4
+My name is: Sally the current iteration is: 4
+My name is: Bob the current iteration is: 5
+My name is: Sally the current iteration is: 5
+My name is: Bob the current iteration is: 6
+My name is: Sally the current iteration is: 6
+My name is: Bob the current iteration is: 7
+My name is: Sally the current iteration is: 7
+My name is: Bob the current iteration is: 8
+My name is: Sally the current iteration is: 8
+My name is: Bob the current iteration is: 9
+My name is: Sally the current iteration is: 9
+Press any key to continue . . .
+```
 
 
 
