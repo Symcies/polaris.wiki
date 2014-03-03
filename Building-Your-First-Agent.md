@@ -46,7 +46,7 @@ There are already some unconventional things which we will cover briefly:
 * In order to get the event scheduling mechanisms, you need to inherit from Polaris_Component
 * Polaris_Component is a template class which wants to know:
  * What the MasterType is
- * Polaris objects know their full identity at compile time, this is tracked in the type "InheritanceList" and communicated to the Polaris_Component by using the INHERIT() macro
+ * Polaris objects know their full identity at compile time, this is tracked in the type "InheritanceList" and communicated to the Polaris_Component by using the **INHERIT()** macro
  * What type of POLARIS object, in this case an Execution_Object because we want it to have event scheduling
 
 So, the next step is to add our behavior
@@ -99,5 +99,103 @@ The primary way for an agent to schedule themselves for the future is through th
 
 Now that we have set up our agent, it is time to set up the simulation.
 
+```cpp
+#include "Core\Core.h"
 
+using namespace polaris;
+
+template<typename MasterType,typename InheritanceList = NULLTYPELIST>
+struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Object>
+{
+	// you can also use declare_event(EVENT_NAME) if you forget the signature
+	static void Talk(Agent* _this,Event_Response& response)
+	{
+		cout << "My name is: " << _name << " the current iteration is: " << iteration() << endl;
+
+		response.next._iteration = iteration() + 1;
+		response.next._sub_iteration = sub_iteration();
+	}
+
+	void Setup(string& name)
+	{
+		_name = name;
+
+		Load_Event(&Talk,0,0);
+	}
+
+	// we prefer member variables to be prefixed with an underscore
+	string _name;
+};
+
+struct MasterType
+{
+};
+
+int main()
+{
+	// Simulation configuration is used to set the run parameters for the program
+	Simulation_Configuration cfg;
+	// use this to set up a single-threaded run, specifying the number of iterations and threads to use
+	cfg.Single_Threaded_Setup(10);
+	// initialize the run environment
+	INITIALIZE_SIMULATION(cfg);
+
+}
+```
+
+Setting up the simulation is fairly straightforward; before the simulation can be set up, Core needs to know a few details. The main relevant ones are how many threads to use and how many iterations to perform. Here we will use a default single threaded configuration which will run for 10 iterations. The configuration information is passed along through the use of the **INITIALIZE_SIMULATION()** macro.
+
+Next, we should make our agents.
+
+```cpp
+#include "Core\Core.h"
+
+using namespace polaris;
+
+template<typename MasterType,typename InheritanceList = NULLTYPELIST>
+struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Object>
+{
+	// you can also use declare_event(EVENT_NAME) if you forget the signature
+	static void Talk(Agent* _this,Event_Response& response)
+	{
+		cout << "My name is: " << _name << " the current iteration is: " << iteration() << endl;
+
+		response.next._iteration = iteration() + 1;
+		response.next._sub_iteration = sub_iteration();
+	}
+
+	void Setup(string& name)
+	{
+		_name = name;
+
+		Load_Event(&Talk,0,0);
+	}
+
+	// we prefer member variables to be prefixed with an underscore
+	string _name;
+};
+
+struct MasterType
+{
+	typedef Agent<MasterType> agent_type;
+};
+
+int main()
+{
+	// Simulation configuration is used to set the run parameters for the program
+	Simulation_Configuration cfg;
+	// use this to set up a single-threaded run, specifying the number of iterations and threads to use
+	cfg.Single_Threaded_Setup(10);
+	// initialize the run environment
+	INITIALIZE_SIMULATION(cfg);
+
+	MasterType::agent_type* bob = Allocate< MasterType::agent_type >(1);
+
+	bob->Setup(string("Bob"));
+
+	MasterType::agent_type* sally = Allocate< MasterType::agent_type >(2);
+	
+	sally->Setup(string("Sally"));
+}
+```
 
