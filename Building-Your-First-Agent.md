@@ -163,6 +163,14 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 
 		response.next._iteration = iteration() + 1;
 		response.next._sub_iteration = sub_iteration();
+
+
+		// If we wanted to look up Sally for instance, we can use her uuid
+		if(_this->uuid() == 1)
+		{
+			Agent* sally = Object_Lookup<Agent>(2);
+			cout << "Found: " << sally->_name << endl;
+		}
 	}
 
 	void Setup(string& name)
@@ -219,6 +227,12 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 
 		response.next._iteration = iteration() + 1;
 		response.next._sub_iteration = sub_iteration();
+
+		if(_this->uuid() == 1)
+		{
+			Agent* sally = Object_Lookup<Agent>(2);
+			cout << "Found: " << sally->_name << endl;
+		}
 	}
 
 	void Setup(string& name)
@@ -274,24 +288,34 @@ Run the batch file and if everything went as planned we can see the desired outp
 
 ```
 My name is: Bob; the current iteration is: 0
+Found Sally: Sally
 My name is: Sally; the current iteration is: 0
 My name is: Bob; the current iteration is: 1
+Found Sally: Sally
 My name is: Sally; the current iteration is: 1
 My name is: Bob; the current iteration is: 2
+Found Sally: Sally
 My name is: Sally; the current iteration is: 2
 My name is: Bob; the current iteration is: 3
+Found Sally: Sally
 My name is: Sally; the current iteration is: 3
 My name is: Bob; the current iteration is: 4
+Found Sally: Sally
 My name is: Sally; the current iteration is: 4
 My name is: Bob; the current iteration is: 5
+Found Sally: Sally
 My name is: Sally; the current iteration is: 5
 My name is: Bob; the current iteration is: 6
+Found Sally: Sally
 My name is: Sally; the current iteration is: 6
 My name is: Bob; the current iteration is: 7
+Found Sally: Sally
 My name is: Sally; the current iteration is: 7
 My name is: Bob; the current iteration is: 8
+Found Sally: Sally
 My name is: Sally; the current iteration is: 8
 My name is: Bob; the current iteration is: 9
+Found Sally: Sally
 My name is: Sally; the current iteration is: 9
 Press any key to continue . . .
 ```
