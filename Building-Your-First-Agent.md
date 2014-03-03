@@ -148,6 +148,7 @@ int main()
 
 Setting up the simulation is fairly straightforward; before the simulation can be set up, Core needs to know a few details. The main relevant ones are how many threads to use and how many iterations to perform. Here we will use a default single threaded configuration which will run for 10 iterations. The configuration information is passed along through the use of the **INITIALIZE_SIMULATION()** macro.
 
+####Creating Agents
 Next, we should make our two agents, Bob and Sally.
 
 ```cpp
