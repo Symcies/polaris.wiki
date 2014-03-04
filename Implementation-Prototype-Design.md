@@ -232,3 +232,46 @@ int main()
 It may occur to you that having the behavior in this second example can be very dangerous, what if Compute_Route means something different to a GPS than to a person and it is fundamentally incompatible? This is what concept checks are for - please refer to this guide: [Concepts (C++)](Concepts (C++))
 
 ####Adding Optional Fields
+
+Another thing this pattern is good at doing is adding optional fields. In an abstract interface all methods are required to have a matching virtual function in whatever the base class is. In a prototype all methods are inherently optional until they are used in the final code.
+
+```cpp
+template<typename ComponentType>
+struct Router
+{
+	void Do_Stuff(){ ((ComponentType*)this)->Do_Stuff(); }
+	void Compute_Route(){ ((ComponentType*)this)->Compute_Route(); }
+};
+
+struct Agent_Implementation
+{
+	void Do_Stuff(){}
+
+	void Compute_Route(){}
+};
+
+struct GPS_Device
+{
+	void Compute_Route(){}
+};
+
+template<typename AgentType>
+void Client_Do_Stuff(Router<AgentType>* bob)
+{
+	bob->Compute_Route();
+
+	//Compilation error!
+	//bob->Do_Stuff();
+}
+
+struct MasterType
+{
+	typedef GPS_Device gps_type;
+};
+
+int main()
+{
+	MT::gps_type robobob;
+	Client_Do_Stuff((Router<MT::gps_type>*)&robobob);
+}
+```
