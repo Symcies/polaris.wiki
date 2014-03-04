@@ -54,6 +54,14 @@ The key idea here is that agent_type may be defined far away from where it is us
 
 The prototype-implementation pattern is not superior to the traditional abstract interface pattern, it simply accomplishes similar objectives and has different strengths and weaknesses.
 
+####Performance
+
+Each time a virtual functions is called, the processor must do a look up in a virtual table and load the correct function for the class and call that function.
+
+This hurts performance in two ways. The first is direct - looking up a memory location and calling a function pointer is slower than simply calling a function whose location is known. The second is indirect - a major compilation optimization is via inlining function calls; due to the lack of knowledge about which function to call at compile time, virtual functions are not eligible for inlining.
+
+These overheads can be relatively minor with modern CPU caching technologies, however the "fastest possible" code is not obtainable with heavy virtual function use.
+
 ####Changing an Underlying Type
 
 The key advantage both virtual and prototype-implementation design bring is that they make code resistant to the underlying type being changed.
@@ -276,4 +284,4 @@ int main()
 
 ###Conclusion
 
-There are of course a number of other reasons why we used the prototype-implementation design which may be consulted at: [Advanced Implementation Prototype Design](https://github.com/anl-tracc/polaris/wiki/Advanced-Implementation-Prototype-Design/).
+There a number of other reasons why we made heavy use of the prototype-implementation design which may be consulted at: [Advanced Implementation Prototype Design](https://github.com/anl-tracc/polaris/wiki/Advanced-Implementation-Prototype-Design/).
