@@ -62,6 +62,8 @@ This hurts performance in two ways. The first is direct - looking up a memory lo
 
 These overheads can be relatively minor with modern CPU caching technologies, however the "fastest possible" code is not obtainable with heavy virtual function use in bottleneck code sections.
 
+The prototype-implementation pattern is able to resolve everything at compile time meaning that no performance overhead is incurred.
+
 ####Changing an Underlying Type
 
 The key advantage both virtual and prototype-implementation design bring is that they make code resistant to the underlying type being changed.
