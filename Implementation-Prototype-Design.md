@@ -134,7 +134,7 @@ void Client_Do_Stuff(Agent<MasterType::agent_type>* bob)
 
 int main()
 {
-	//Agent_Base bob;
+	//Agent_Implementation bob;
 	Other_Agent_Implementation bob;
 
 	Client_Do_Stuff((Agent<MasterType::agent_type>*)&bob);
