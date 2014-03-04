@@ -189,7 +189,7 @@ int main()
 
 Notice how by using a subset of the Agent API, the service function is able to communicate what aspects of the agent it wishes to manipulate.
 
-Further, in this sample notice how the server code does not need to be re-written when it is passed a class which is completely unrelated to agent but fulfills the same objectives:
+Further, in this next sample notice how the server code does not need to be re-written when it is passed a class which is completely unrelated to agent but fulfills the same objectives:
 
 ```cpp
 template<typename ComponentType>
