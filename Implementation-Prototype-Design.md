@@ -233,7 +233,7 @@ It may occur to you that having the behavior in this second example can be very 
 
 ####Adding Optional Fields
 
-Another thing this pattern is good at doing is adding optional fields. In an abstract interface all methods are required to have a matching virtual function in whatever the base class is. In a prototype all methods are inherently optional until they are used in the final code.
+Another thing this pattern is good at doing is adding optional fields. In an abstract interface all methods are required to have a matching virtual function in whatever the base class is. In a prototype all methods are inherently optional until they are used in the final code.Optional fields are useful for designing high level specifications for classes which may then be flexibly implemented and for allowing similar classes to share the same interface. In this example, the agent can "Do_Stuff", but the GPS cannot - however they are both compatible with the service code.
 
 ```cpp
 template<typename ComponentType>
@@ -258,10 +258,8 @@ struct GPS_Device
 template<typename AgentType>
 void Client_Do_Stuff(Router<AgentType>* bob)
 {
+	//No Compilation Error!
 	bob->Compute_Route();
-
-	//Compilation error!
-	//bob->Do_Stuff();
 }
 
 struct MasterType
@@ -275,3 +273,7 @@ int main()
 	Client_Do_Stuff((Router<MT::gps_type>*)&robobob);
 }
 ```
+
+###Conclusion
+
+There are of course a number of other reasons why we used the prototype-implementation design which may be consulted at: [Advanced Implementation Prototype Design](https://github.com/anl-tracc/polaris/wiki/Advanced-Implementation-Prototype-Design/).
