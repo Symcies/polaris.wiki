@@ -145,7 +145,7 @@ Notice that this is not quite as good as virtual for certain situations and if y
 
 ####Making Different Views
 
-One thing prototypes ARE good for are obtaining different views of an object or applying the same view to many different objects:
+One thing prototypes ARE good for is obtaining different views of an object or applying the same view to many different objects:
 
 ```cpp
 template<typename ComponentType>
