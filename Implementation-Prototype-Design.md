@@ -1,4 +1,4 @@
-When perusing the existing POLARIS source code, you will find a peculiar way of defining interfaces which is used throughout the code. We call this the implementation-prototype pattern. Like all the other style guidelines, following this pattern is optional, but we have found it useful and recommend it for developing extensible and modular code. 
+When perusing the existing POLARIS source code, you will likely find a peculiar way of structuring classes which is used throughout the code. We call this the implementation-prototype pattern. Like all the other style guidelines, following this pattern is optional, but we have found it useful and recommend it for developing extensible and modular code.
 
 ###Layout
 A conventional interface looks something like this:
@@ -100,7 +100,7 @@ The prototype-implementation pattern gives a similar advantage by re-writing the
 template<typename ComponentType>
 struct Agent
 {
-	void Do_Stuff(){ ((ComponentType*)this)->Do_Stuff; }
+	void Do_Stuff(){ ((ComponentType*)this)->Do_Stuff(); }
 };
 
 struct Agent_Implementation
@@ -139,7 +139,98 @@ Notice that this is not quite as good as virtual for certain situations and if y
 
 ###Making Different Views
 
-One thing prototypes are very good for are obtaining different views of an object:
+One thing prototypes ARE good for are obtaining different views of an object or applying the same view to many different objects:
+
+```cpp
+template<typename ComponentType>
+struct Agent_Normal_View
+{
+	void Do_Stuff(){ ((ComponentType*)this)->Do_Stuff(); }
+};
+
+template<typename ComponentType>
+struct Agent_Routing_View
+{
+	void Compute_Route(){ ((ComponentType*)this)->Compute_Route(); }
+};
+
+struct Agent_Implementation
+{
+	void Do_Stuff(){}
+
+	void Compute_Route(){}
+};
+
+struct MasterType
+{
+	typedef Agent_Implementation agent_type;
+};
+
+template<typename TargetType>
+void Service_Do_Stuff(Agent_Routing_View<TargetType>* bob)
+{
+	bob->Compute_Route();
+}
+
+int main()
+{
+	Agent_Implementation bob;
+
+	Client_Do_Stuff((Agent_Routing_View<MT::agent_type>*)&bob);
+}
+```
+
+Notice how by using a sub-set of the Agent API, the service function is able to communicate what aspects of the agent it wishes to manipulate.
+
+Further, in this sample notice how the server code does not need to be re-written when it is passed a class which is completely unrelated to agent but fulfills the same objectives:
+
+```cpp
+template<typename ComponentType>
+struct Agent_Normal_View
+{
+	void Do_Stuff(){ ((ComponentType*)this)->Do_Stuff(); }
+};
+
+template<typename ComponentType>
+struct Agent_Routing_View
+{
+	void Compute_Route(){ ((ComponentType*)this)->Compute_Route(); }
+};
+
+struct Agent_Implementation
+{
+	void Do_Stuff(){}
+
+	void Compute_Route(){}
+};
+
+struct GPS_Device
+{
+	void Compute_Route(){}
+};
 
 
+template<typename AgentType>
+void Client_Do_Stuff(Agent_Routing_View<AgentType>* bob)
+{
+	bob->Compute_Route();
+}
+
+
+struct MasterType
+{
+	typedef Agent_Implementation agent_type;
+	typedef GPS_Device gps_type;
+};
+
+
+int main()
+{
+	//Agent_Implementation bob;
+	//Client_Do_Stuff((Agent_Routing_View<MT::agent_type>*)&bob);
+
+	MT::gps_type robobob;
+	Client_Do_Stuff((Agent_Routing_View<MT::gps_type>*)&robobob);
+}
+```
 
