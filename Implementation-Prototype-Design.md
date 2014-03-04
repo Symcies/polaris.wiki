@@ -56,7 +56,7 @@ The prototype-implementation pattern is not superior to the traditional abstract
 
 ####Performance
 
-Each time a virtual functions is called, the processor must do a look up in a virtual table and load the correct function for the class and call that function.
+Each time a virtual functions is called, the processor must do a look up in a virtual table and load the correct function pointer for the class and call that function.
 
 This hurts performance in two ways. The first is direct - looking up a memory location and calling a function pointer is slower than simply calling a function whose location is known. The second is indirect - a major compilation optimization is via inlining function calls; due to the lack of knowledge about which function to call at compile time, virtual functions are not eligible for inlining.
 
