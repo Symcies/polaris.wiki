@@ -9,7 +9,6 @@ struct Agent
 	virtual void Do_Stuff() = 0;
 };
 
-
 struct Agent_Base : public Agent
 {
 	virtual void Do_Stuff(){}
@@ -77,8 +76,6 @@ struct Other_Agent_Base : public Agent
 	virtual void Do_Stuff(){}
 };
 
-
-
 void Client_Do_Stuff(Agent* bob)
 {
 	bob->Do_Stuff();
@@ -113,18 +110,17 @@ struct Other_Agent_Implementation
 	void Do_Stuff(){}
 };
 
-
 struct MasterType
 {
 	//typedef Agent_Implementation agent_type;
 	typedef Other_Agent_Implementation agent_type;
 };
 
-
 void Client_Do_Stuff(Agent<MasterType::agent_type>* bob)
 {
 	bob->Do_Stuff();
 }
+
 
 int main()
 {
@@ -137,7 +133,7 @@ int main()
 
 Notice that this is not quite as good as virtual for certain situations and if you wish to have heterogeneous agents, it doesn't directly enable that strategy. However, it is significantly more resilient than simply encapsulating a private member in the public class space.
 
-###Making Different Views
+####Making Different Views
 
 One thing prototypes ARE good for are obtaining different views of an object or applying the same view to many different objects:
 
@@ -172,6 +168,7 @@ void Service_Do_Stuff(Agent_Routing_View<TargetType>* bob)
 	bob->Compute_Route();
 }
 
+
 int main()
 {
 	Agent_Implementation bob;
@@ -180,7 +177,7 @@ int main()
 }
 ```
 
-Notice how by using a sub-set of the Agent API, the service function is able to communicate what aspects of the agent it wishes to manipulate.
+Notice how by using a subset of the Agent API, the service function is able to communicate what aspects of the agent it wishes to manipulate.
 
 Further, in this sample notice how the server code does not need to be re-written when it is passed a class which is completely unrelated to agent but fulfills the same objectives:
 
@@ -209,13 +206,11 @@ struct GPS_Device
 	void Compute_Route(){}
 };
 
-
 template<typename AgentType>
 void Client_Do_Stuff(Agent_Routing_View<AgentType>* bob)
 {
 	bob->Compute_Route();
 }
-
 
 struct MasterType
 {
@@ -234,3 +229,6 @@ int main()
 }
 ```
 
+It may occur to you that having the behavior in this second example can be very dangerous, what if Compute_Route means something different to a GPS than to a person and it is fundamentally incompatible? This is what concept checks are for - please refer to this guide: [Concepts (C++)](Concepts (C++))
+
+####Adding Optional Fields
