@@ -60,7 +60,7 @@ Each time a virtual functions is called, the processor must do a look up in a vi
 
 This hurts performance in two ways. The first is direct - looking up a memory location and calling a function pointer is slower than simply calling a function whose location is known. The second is indirect - a major compilation optimization is via inlining function calls; due to the lack of knowledge about which function to call at compile time, virtual functions are not eligible for inlining.
 
-These overheads can be relatively minor with modern CPU caching technologies, however the "fastest possible" code is not obtainable with heavy virtual function use.
+These overheads can be relatively minor with modern CPU caching technologies, however the "fastest possible" code is not obtainable with heavy virtual function use in bottleneck code sections.
 
 ####Changing an Underlying Type
 
