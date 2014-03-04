@@ -183,7 +183,7 @@ int main()
 {
 	Agent_Implementation bob;
 
-	Client_Do_Stuff((Agent_Routing_View<MT::agent_type>*)&bob);
+	Service_Do_Stuff((Agent_Routing_View<MT::agent_type>*)&bob);
 }
 ```
 
@@ -217,7 +217,7 @@ struct GPS_Device
 };
 
 template<typename AgentType>
-void Client_Do_Stuff(Agent_Routing_View<AgentType>* bob)
+void Service_Do_Stuff(Agent_Routing_View<AgentType>* bob)
 {
 	bob->Compute_Route();
 }
@@ -232,10 +232,10 @@ struct MasterType
 int main()
 {
 	//Agent_Implementation bob;
-	//Client_Do_Stuff((Agent_Routing_View<MT::agent_type>*)&bob);
+	//Service_Do_Stuff((Agent_Routing_View<MT::agent_type>*)&bob);
 
 	MT::gps_type robobob;
-	Client_Do_Stuff((Agent_Routing_View<MT::gps_type>*)&robobob);
+	Service_Do_Stuff((Agent_Routing_View<MT::gps_type>*)&robobob);
 }
 ```
 
