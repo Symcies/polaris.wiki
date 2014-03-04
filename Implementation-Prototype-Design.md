@@ -16,7 +16,14 @@ struct Agent_Base : public Agent
 };
 ```
 
-Other classes will likely be given pointers to Agent and the virtual function dispatch will sort out what the correct underlying class is.
+And client code using it might look something like this:
+
+```cpp
+void Client_Do_Stuff(Agent* bob)
+{
+	bob->Do_Stuff();
+}
+```
 
 A prototype-implementation pair looks like this:
 
