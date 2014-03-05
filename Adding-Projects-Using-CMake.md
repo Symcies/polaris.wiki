@@ -71,6 +71,6 @@ set_target_properties(My_Application PROPERTIES FOLDER apps)
 
 8) Go back to the root directory and run this CMake command from the build folder:
 
-cmake -G "Visual Studio 10 Win64" -DCMAKE_CONFIGURATION_TYPES=Release;Debug ..
+*cmake -G "Visual Studio 10 Win64" -DCMAKE_CONFIGURATION_TYPES=Release;Debug ..*
 
 9) Re-open visual studio where you will find your new projects to begin work on
