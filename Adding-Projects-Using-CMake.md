@@ -2,7 +2,7 @@ Now that you have a taste of creating your own POLARIS objects ([Building Your F
 
 1. Add your project to the list of include directories
 
-'''Cmake
+'''
 include_directories(libs)
 include_directories(libs/io)
 include_directories(libs/core)
