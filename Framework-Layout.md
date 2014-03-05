@@ -13,7 +13,7 @@ These are the major parts of the POLARIS framework:
 * **Core:** low level functionality: memory allocation, execution scheduling, data containers, concept checking, and macros
 * **Io:** ODB classes and support functions which enable object oriented database file access
 * **Population_Synthesis:** components needed to generate a synthetic population
-* **Routing:** high performance graph structures enabling extremely flexible multi-graph routing
+* **Routing:** highly flexible routing framework supported by high performance graph structures
 * **Scenario_Manager:** library for generating case studies and dispatch to a cluster environment
 * **Repository:** miscellaneous capabilities specific to transportation such as random number generation and POLARIS basic units
 
