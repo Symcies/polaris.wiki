@@ -36,8 +36,8 @@ add_subdirectory(libs/scenario_manager)
 add_subdirectory(libs/population_synthesis)
 add_subdirectory(libs/activity_simulator)
 #Adding the my_library and my_application
-include_directories(libs/my_library)
-include_directories(apps/my_application)
+add_subdirectory(libs/my_library)
+add_subdirectory(apps/my_application)
 ```
 
 5) If your project depends on additional libraries we will cover that in: [Linking Dependencies Using CMake](https://github.com/anl-tracc/polaris/wiki/Linking Dependencies Using CMake)
