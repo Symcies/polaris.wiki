@@ -12,6 +12,7 @@ These are the major parts of the POLARIS framework:
 * **Traffic_Simulator:** pre-trip and en-route path choice, queue-based DTA, intersection controls, ITS components, and network events
 * **Core:** low level functionality: memory allocation, execution scheduling, data containers, concept checking, and macros
 * **Io:** ODB classes and support functions which enable object oriented database file access
+* **Antares:** general purpose realtime 3D graphics library
 * **Population_Synthesis:** components needed to generate a synthetic population
 * **Routing:** highly flexible routing framework supported by high performance graph structures
 * **Scenario_Manager:** library for generating case studies and dispatch to a cluster environment
