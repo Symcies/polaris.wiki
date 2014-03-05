@@ -16,4 +16,5 @@ These are the major parts of the POLARIS framework:
 * Routing: high performance graph structures enabling extremely flexible multi-graph routing
 * Scenario_Manager: library for generating case studies and dispatch to a cluster environment
 * Repository: miscellaneous capabilities specific to transportation such as random number generation and POLARIS basic units
-* 
+
+
