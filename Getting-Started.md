@@ -5,7 +5,7 @@ This guide will cover the basics of how you can get a copy of the POLARIS source
 1. Clone the polaris repository from here: https://github.com/anl-tracc/polaris.git
 1. Download the library dependencies from here:
 1. Put the dependencies in your main drive i.e.: C:\opt\polarisdeps\...
-1. Get a copy of Cmake: http://www.cmake.org/cmake/resources/software.html
+1. Get a copy of CMake: http://www.cmake.org/cmake/resources/software.html
 1. Run these commands:
  1. mkdir build
  2. cd build
