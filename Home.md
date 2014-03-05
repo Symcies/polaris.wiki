@@ -10,4 +10,6 @@ Welcome to the POLARIS wiki!
 
 ####About the Framework
 
+[Framework Layout](https://github.com/anl-tracc/polaris/wiki/Framework Layout)
+
 [Implementation-Prototype Design](https://github.com/anl-tracc/polaris/wiki/Implementation-Prototype Design)
