@@ -1,4 +1,4 @@
-Now that you have a taste of creating your own POLARIS objects ([Building Your First Agent](https://github.com/anl-tracc/polaris/wiki/Building Your First Agent)), you probably want to add a project of your own. This guide will cover how you can utilize CMake to add libraries and executables on multiple platforms.
+Now that you have a taste of creating your own POLARIS objects, you probably want to add a project of your own. This guide will cover how you can utilize CMake to add libraries and executables on multiple platforms.
 
 1) Open up the main CMakeLists.txt located in the root directory
 
