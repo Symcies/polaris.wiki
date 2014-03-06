@@ -57,7 +57,7 @@ int main()
 }
 ```
 
-Antares uses a layer-based visualization system which groups similar shapes into a single layer. We will start out by making a layer for agents and add the requisite boiler plate code to MasterType define Antares classes. It should be pointed out that there is usually one layer per type rather than one layer per object which is why Antares_Layer was defined as a static member as opposed to a regular one.
+Antares uses a layer-based visualization system which groups similar shapes into a single layer. We will start out by making a layer for agents and add the requisite boiler plate code to MasterType to define Antares classes. It should be pointed out that there is usually one layer per type rather than one layer per object which is why Antares_Layer was defined as a static member as opposed to a regular one.
 
 ```cpp
 #include "Antares\Antares.h"
@@ -136,7 +136,7 @@ In order to instantiate the layer we need to use a special allocate statement "A
 	}
 ```
 
-Antares expects the developer to push new geometric information at a regular iteration frequency (defined by storage_period and storage_offset). By default, it is expected every iteration so let's update our agent's behavior to tell the layer where to draw them. We will use the pre-set Point_Element structure from Primitives.h to define the agent's position. Next, all points should be run through the Scale_Coordinates function so that Antares can place them on the canvas correctly. Finally, the element is pushed to the layer using Push_Element.
+Antares expects the developer to push new geometric information at a regular iteration frequency (defined by storage_period and storage_offset). By default, it is expected every iteration so let's update our agent's behavior to tell the layer where to draw them. We will use the pre-defined Point_Element structure from Primitives.h to define the agent's position. Next, all points should be run through the Scale_Coordinates function so that Antares can place them on the canvas correctly. Finally, the element is pushed to the layer using Push_Element.
 
 ```cpp
     static void Talk(Agent* _this,Event_Response& response)
@@ -163,7 +163,7 @@ Antares expects the developer to push new geometric information at a regular ite
     }
 ```
 
-Ok, last step before we get to see something! The UI needs to be initialized similarly to the simulation. It is important to remember that you must initialize the UI **after** the simulation and to initialize any layers **after** you initialize the UI. The START_UI command doesn't need much information, simply the MasterType and the extent of the xy plane of the canvas to draw. We will draw a 10x10 canvas because both of our agents will be at (5,5). In addition to setting up the UI, we will also extend our simulation a bit (to 1000 iterations) and call the static Setup function we made in the first step.
+Ok, last step before we get to see something! The UI needs to be initialized. It is important to remember that you must initialize the UI **after** the simulation and to initialize any layers **after** you initialize the UI (unless you like wonky error messages). The START_UI command doesn't need much information, simply the MasterType and the extent of the xy plane of the canvas to draw. We will draw a 10x10 canvas because both of our agents will be at (5,5). In addition to setting up the UI, we will also extend our simulation a bit (to 1000 iterations) and call the static Setup function we made in the first step.
 
 ```cpp
 int main()
@@ -191,7 +191,9 @@ int main()
 }
 ```
 
-After compiling and running you should see the main UI window, nothing is shown because we don't have any visual data yet (the visualizer always runs one iteration behind the simulation running in the background). Once you press the play button, you will see a very underwhelming blue dot. To make things a bit more interesting, let's spice up our agent's behaviors so that Sally will do a random walk and Bob will follow her. Note, when you run this, you will probably want to do it at a rate of 5 or 10 (controlled by the time control next to the play button.
+After compiling and running you should see the main UI window, nothing is shown because we don't have any visual data yet (the visualizer always runs one iteration behind the simulation running in the background). Once you press the play button, you will see a very underwhelming blue dot. Note, when you run this, you will probably want to do it at a rate of 5 or 10 (controlled by the time control next to the play button) otherwise the simulation will end pretty quickly.
+
+To make things a bit more interesting, let's spice up our agent's behaviors so that Sally will do a random walk and Bob will follow her. Once again, when you run this, you will probably want to do it at a rate of 5 or 10.
 
 ```cpp
 template<typename MasterType,typename InheritanceList = NULLTYPELIST>
