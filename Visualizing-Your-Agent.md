@@ -378,7 +378,7 @@ int main()
 	
 	MT::agent_type::Setup_Type();
 
-	for(int i=0;i<1000000;i++)
+	for(int i=0;i<1000;i++)
 	{
 		MT::agent_type* person = Allocate< MT::agent_type >(i);
 		person->Setup();
