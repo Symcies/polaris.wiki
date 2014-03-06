@@ -130,6 +130,7 @@ In order to instantiate the layer we need to use a special allocate statement "A
 
 		Antares_Layer_Configuration cfg;
 		cfg.Configure_Dynamic_Points();
+		cfg.draw = true;
 
 		_agent_layer->Initialize<NT>(cfg);
 	}
@@ -190,6 +191,8 @@ int main()
 }
 ```
 
-Now compile and run.
+After compiling and running you should see the main UI window, nothing is shown because we don't have any visual data yet (the visualizer always runs one iteration behind the simulation running in the background). Once you press the play button, you will see a very underwhelming blue dot. To make things a bit more interesting, let's spice up our agent's behaviors so that Sally will do a random walk and Bob will chase her.
+
+
 
 
