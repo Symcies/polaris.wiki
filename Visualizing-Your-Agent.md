@@ -266,7 +266,128 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 };
 ```
 
+Now let's send this into overdrive with 1000 agents all following each other:
+
+```cpp
+#include "Antares\Antares.h"
+
+using namespace polaris;
+
+template<typename MasterType,typename InheritanceList = NULLTYPELIST>
+struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Object>
+{
+    static void Talk(Agent* _this,Event_Response& response)
+    {
+		Point_Element my_position;
+
+        response.next._iteration = iteration() + 1;
+        response.next._sub_iteration = sub_iteration();
+
+		if(_this->uuid() != 0)
+        {
+            Agent* other = Object_Lookup<Agent>(_this->uuid()-1);
+
+			_this->x_pos = (9.5f/10.0f)*_this->x_pos + (0.5f/10.0f)*other->x_pos;
+			_this->y_pos = (9.5f/10.0f)*_this->y_pos + (0.5f/10.0f)*other->y_pos;
+			_this->z_pos = (9.5f/10.0f)*_this->z_pos + (0.5f/10.0f)*other->z_pos;
+		}
+		else
+		{
+			if(iteration()%10 == 0)
+			{
+				_this->x_dir = 1 - rand()%3;
+				_this->y_dir = 1 - rand()%3;
+				_this->z_dir = 1 - rand()%3;
+			}
+
+			_this->x_pos += _this->x_dir;
+			_this->y_pos += _this->y_dir;
+			_this->z_pos += _this->z_dir;
+		}
+
+		my_position._point._x = _this->x_pos;
+		my_position._point._y = _this->y_pos;
+		my_position._point._z = _this->z_pos;
+
+		Scale_Coordinates<MT>(my_position._point);
+
+		_agent_layer->Push_Element<Regular_Element>(&my_position);
+    }
+
+    void Setup()
+    {
+        Load_Event(&Talk,0,0);
+
+		x_pos = (float)(rand()%100);
+		y_pos = (float)(rand()%100);
+		z_pos = (float)(rand()%100);
+	}
+
+	static void Setup_Type()
+	{
+		_agent_layer = Allocate_New_Layer<MT>(string("Agents"));
+
+		Antares_Layer_Configuration cfg;
+		cfg.Configure_Dynamic_Points();
+		cfg.draw = true;
+
+		_agent_layer->Initialize<NT>(cfg);
+	}
+
+	string _name;
+
+	float x_pos;
+	float y_pos;
+	float z_pos;
+
+	int x_dir;
+	int y_dir;
+	int z_dir;
+
+	static Antares_Layer<typename MasterType::antares_layer_type>* _agent_layer;
+};
+
+template<typename MasterType,typename InheritanceList>
+Antares_Layer<typename MasterType::antares_layer_type>* Agent<MasterType,InheritanceList>::_agent_layer;
 
 
+struct MasterType
+{
+	typedef Conductor_Implementation<MasterType> conductor_type;
+	typedef Control_Panel_Implementation<MasterType> control_panel_type;
+	typedef Time_Panel_Implementation<MasterType> time_panel_type;
+	typedef Information_Panel_Implementation<MasterType> information_panel_type;
+	typedef Canvas_Implementation<MasterType> canvas_type;
+	typedef Antares_Layer_Implementation<MasterType> antares_layer_type;
+	typedef Layer_Options_Implementation<MasterType> layer_options_type;
+	typedef Attributes_Panel_Implementation<MasterType> attributes_panel_type;
+	typedef Control_Dialog_Implementation<MasterType> control_dialog_type;
+	typedef Information_Page_Implementation<MasterType> information_page_type;
+	typedef Splash_Panel_Implementation<MasterType> splash_panel_type;
 
+    typedef Agent<MasterType> agent_type;
+};
 
+int main()
+{
+	Simulation_Configuration cfg;
+	cfg.Single_Threaded_Setup(1000);
+	INITIALIZE_SIMULATION(cfg);
+
+	START_UI(MasterType,0,0,500,500);
+	
+	MT::agent_type::Setup_Type();
+
+	for(int i=0;i<1000000;i++)
+	{
+		MT::agent_type* person = Allocate< MT::agent_type >(i);
+		person->Setup();
+	}
+
+	START();
+
+	TERMINATE_SIMULATION();
+}
+```
+
+Pretty cool for 120 lines of code, huh?
