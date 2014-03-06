@@ -8,6 +8,8 @@ Welcome to the POLARIS wiki!
 
 [Adding Projects Using CMake](https://github.com/anl-tracc/polaris/wiki/Adding Projects Using CMake)
 
+[Visualizing Your Agent](https://github.com/anl-tracc/polaris/wiki/Visualizing Your Agent)
+
 ####About the Framework
 
 [Framework Layout](https://github.com/anl-tracc/polaris/wiki/Framework Layout)
