@@ -1,4 +1,4 @@
-We will start with the code we used in this tutorial: [Building Your First Agent](https://github.com/anl-tracc/polaris/wiki/Building Your First Agent)
+We will start with the code we used in the previous tutorial: [Building Your First Agent](https://github.com/anl-tracc/polaris/wiki/Building Your First Agent)
 
 ```cpp
 #include "Core\Core.h"
