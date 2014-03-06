@@ -191,7 +191,7 @@ int main()
 }
 ```
 
-After compiling and running you should see the main UI window, nothing is shown because we don't have any visual data yet (the visualizer always runs one iteration behind the simulation running in the background). Once you press the play button, you will see a very underwhelming blue dot. To make things a bit more interesting, let's spice up our agent's behaviors so that Sally will do a random walk and Bob will follow her.
+After compiling and running you should see the main UI window, nothing is shown because we don't have any visual data yet (the visualizer always runs one iteration behind the simulation running in the background). Once you press the play button, you will see a very underwhelming blue dot. To make things a bit more interesting, let's spice up our agent's behaviors so that Sally will do a random walk and Bob will follow her. Note, when you run this, you will probably want to do it at a rate of 5 or 10 (controlled by the time control next to the play button.
 
 ```cpp
 template<typename MasterType,typename InheritanceList = NULLTYPELIST>
