@@ -121,5 +121,43 @@ struct MasterType
 };
 ```
 
+In order to instantiate the layer we need to use a special allocate statement "Allocate_New_Layer". The next step is to let Antares know what sort of layer this is by passing it an Antares_Layer_Configuration object. There are a number of default setups, the simplest to work with is probably: Configure_Dynamic_Points - which will allow the layer to draw points of a single color and size (configurable using the member cfg.head_color and cfg.head_size_value respectively).
 
+```cpp
+	static void Setup()
+	{
+		_agent_layer = Allocate_New_Layer<MT>(string("Agents"));
 
+		Antares_Layer_Configuration cfg;
+		cfg.Configure_Dynamic_Points();
+
+		_agent_layer->Initialize<NT>(cfg);
+	}
+```
+
+Antares expects the developer to push new geometric information at a regular iteration frequency (defined by storage_period and storage_offset). By default, it is expected every iteration so let's update our agent's behavior to tell the layer what their current position is and how to draw them. We will use the pre-set Point_Element structure from Primitives.h to define the agent's position. Next, all points should be run through the Scale_Coordinates function so that Antares can place them on the canvas correctly. Finally, the element is pushed to the layer using Push_Element.
+
+```cpp
+    static void Talk(Agent* _this,Event_Response& response)
+    {
+		Point_Element my_position;
+
+		my_position._point._x = 5;
+		my_position._point._y = 5;
+
+		Scale_Coordinates<MT>(my_position);
+
+		_vehicles_layer->Push_Element<Regular_Element>(&my_position);
+
+        cout << "My name is: " << _this->_name << "; the current iteration is: " << iteration() << endl;
+
+        response.next._iteration = iteration() + 1;
+        response.next._sub_iteration = sub_iteration();
+
+        if(_this->uuid() == 1)
+        {
+            Agent* sally = Object_Lookup<Agent>(2);
+            cout << "Found: " << sally->_name << endl;
+        }
+    }
+```
