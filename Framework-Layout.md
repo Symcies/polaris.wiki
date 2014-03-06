@@ -14,7 +14,7 @@ These are the major parts of the POLARIS framework:
 * **Io:** ODB classes and support functions which enable object oriented database file access
 * **Antares:** general purpose realtime 3D graphics library
 * **Population_Synthesis:** components needed to generate a synthetic population
-* **Routing:** highly flexible routing framework supported by high performance graph structures
+* **Routing:** highly flexible multi-graph routing framework supported by high performance graph structures
 * **Scenario_Manager:** library for generating case studies and dispatch to a cluster environment
 * **Repository:** miscellaneous capabilities specific to transportation such as random number generation and POLARIS basic units
 
