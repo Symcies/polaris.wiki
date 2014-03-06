@@ -6,9 +6,9 @@ Welcome to the POLARIS wiki!
 
 [Building Your First Agent](https://github.com/anl-tracc/polaris/wiki/Building Your First Agent)
 
-[Adding Projects Using CMake](https://github.com/anl-tracc/polaris/wiki/Adding Projects Using CMake)
-
 [Visualizing Your Agent](https://github.com/anl-tracc/polaris/wiki/Visualizing Your Agent)
+
+[Adding Projects Using CMake](https://github.com/anl-tracc/polaris/wiki/Adding Projects Using CMake)
 
 ####About the Framework
 
