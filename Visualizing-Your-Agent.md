@@ -191,7 +191,81 @@ int main()
 }
 ```
 
-After compiling and running you should see the main UI window, nothing is shown because we don't have any visual data yet (the visualizer always runs one iteration behind the simulation running in the background). Once you press the play button, you will see a very underwhelming blue dot. To make things a bit more interesting, let's spice up our agent's behaviors so that Sally will do a random walk and Bob will chase her.
+After compiling and running you should see the main UI window, nothing is shown because we don't have any visual data yet (the visualizer always runs one iteration behind the simulation running in the background). Once you press the play button, you will see a very underwhelming blue dot. To make things a bit more interesting, let's spice up our agent's behaviors so that Sally will do a random walk and Bob will follow her.
+
+```cpp
+template<typename MasterType,typename InheritanceList = NULLTYPELIST>
+struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Object>
+{
+    static void Talk(Agent* _this,Event_Response& response)
+    {
+		Point_Element my_position;
+
+        response.next._iteration = iteration() + 1;
+        response.next._sub_iteration = sub_iteration();
+
+		if(_this->uuid() == 1)
+        {
+            Agent* sally = Object_Lookup<Agent>(2);
+
+			_this->x_pos = (9.5f/10.0f)*_this->x_pos + (0.5f/10.0f)*sally->x_pos;
+			_this->y_pos = (9.5f/10.0f)*_this->y_pos + (0.5f/10.0f)*sally->y_pos;
+		}
+		else
+		{
+			if(iteration()%10 == 0)
+			{
+				_this->x_dir = 1 - rand()%3;
+				_this->y_dir = 1 - rand()%3;
+			}
+
+			_this->x_pos += _this->x_dir;
+			_this->y_pos += _this->y_dir;
+		}
+
+		my_position._point._x = _this->x_pos;
+		my_position._point._y = _this->y_pos;
+
+		Scale_Coordinates<MT>(my_position._point);
+
+		_agent_layer->Push_Element<Regular_Element>(&my_position);
+    }
+
+    void Setup(string& name)
+    {
+        _name = name;
+
+        Load_Event(&Talk,0,0);
+
+		x_pos = (float)(rand()%100);
+		y_pos = (float)(rand()%100);
+
+		x_dir = 1;
+		y_dir = 1;
+	}
+
+	static void Setup()
+	{
+		_agent_layer = Allocate_New_Layer<MT>(string("Agents"));
+
+		Antares_Layer_Configuration cfg;
+		cfg.Configure_Dynamic_Points();
+		cfg.draw = true;
+
+		_agent_layer->Initialize<NT>(cfg);
+	}
+
+    string _name;
+
+	float x_pos;
+	float y_pos;
+	int x_dir;
+	int y_dir;
+
+	static Antares_Layer<typename MasterType::antares_layer_type>* _agent_layer;
+};
+```
+
 
 
 
