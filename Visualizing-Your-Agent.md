@@ -266,7 +266,7 @@ struct Agent : public Polaris_Component<MasterType,INHERIT(Agent),Execution_Obje
 };
 ```
 
-Now let's send this into overdrive with 1000 agents all following each other:
+Now let's send this into overdrive with 1000 agents all following each other, run this one at a speed of 100.
 
 ```cpp
 #include "Antares\Antares.h"
