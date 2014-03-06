@@ -135,7 +135,7 @@ In order to instantiate the layer we need to use a special allocate statement "A
 	}
 ```
 
-Antares expects the developer to push new geometric information at a regular iteration frequency (defined by storage_period and storage_offset). By default, it is expected every iteration so let's update our agent's behavior to tell the layer what their current position is and how to draw them. We will use the pre-set Point_Element structure from Primitives.h to define the agent's position. Next, all points should be run through the Scale_Coordinates function so that Antares can place them on the canvas correctly. Finally, the element is pushed to the layer using Push_Element.
+Antares expects the developer to push new geometric information at a regular iteration frequency (defined by storage_period and storage_offset). By default, it is expected every iteration so let's update our agent's behavior to tell the layer where to draw them. We will use the pre-set Point_Element structure from Primitives.h to define the agent's position. Next, all points should be run through the Scale_Coordinates function so that Antares can place them on the canvas correctly. Finally, the element is pushed to the layer using Push_Element.
 
 ```cpp
     static void Talk(Agent* _this,Event_Response& response)
@@ -145,9 +145,9 @@ Antares expects the developer to push new geometric information at a regular ite
 		my_position._point._x = 5;
 		my_position._point._y = 5;
 
-		Scale_Coordinates<MT>(my_position);
+		Scale_Coordinates<MT>(my_position._point);
 
-		_vehicles_layer->Push_Element<Regular_Element>(&my_position);
+		_agent_layer->Push_Element<Regular_Element>(&my_position);
 
         cout << "My name is: " << _this->_name << "; the current iteration is: " << iteration() << endl;
 
@@ -161,3 +161,35 @@ Antares expects the developer to push new geometric information at a regular ite
         }
     }
 ```
+
+Ok, last step before we get to see something! The UI needs to be initialized similarly to the simulation. It is important to remember that you must initialize the UI **after** the simulation and to initialize any layers **after** you initialize the UI. The START_UI command doesn't need much information, simply the MasterType and the extent of the xy plane of the canvas to draw. We will draw a 10x10 canvas because both of our agents will be at (5,5). In addition to setting up the UI, we will also extend our simulation a bit (to 1000 iterations) and call the static Setup function we made in the first step.
+
+```cpp
+int main()
+{
+    Simulation_Configuration cfg;
+    cfg.Single_Threaded_Setup(1000);
+    INITIALIZE_SIMULATION(cfg);
+
+	START_UI(MasterType,0,0,10,10);
+	
+	MT::agent_type::Setup();
+
+
+    MT::agent_type* bob = Allocate< MT::agent_type >(1);
+
+    bob->Setup(string("Bob"));
+
+    MT::agent_type* sally = Allocate< MT::agent_type >(2);
+
+    sally->Setup(string("Sally"));
+
+    START();
+
+    TERMINATE_SIMULATION();
+}
+```
+
+Now compile and run.
+
+
