@@ -393,3 +393,6 @@ int main()
 ```
 
 Pretty cool for 120 lines of code, huh?
+
+####Next
+[Adding Projects Using CMake](https://github.com/anl-tracc/polaris/wiki/Adding Projects Using CMake)
