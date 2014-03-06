@@ -371,7 +371,7 @@ struct MasterType
 int main()
 {
 	Simulation_Configuration cfg;
-	cfg.Single_Threaded_Setup(1000000);
+	cfg.Single_Threaded_Setup(100000000);
 	INITIALIZE_SIMULATION(cfg);
 
 	START_UI(MasterType,0,0,500,500);
