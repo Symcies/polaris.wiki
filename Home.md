@@ -14,7 +14,7 @@ Welcome to the POLARIS wiki!
 
 [Getting Sample Data](https://github.com/anl-tracc/polaris/wiki/Getting Sample Data)
 
-[The Scenario File](https://github.com/anl-tracc/polaris/wiki/The Scenario File)
+[The Scenario Configuration File](https://github.com/anl-tracc/polaris/wiki/The Scenario Configuration File)
 
 ####About the Framework
 
