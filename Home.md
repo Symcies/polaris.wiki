@@ -10,6 +10,12 @@ Welcome to the POLARIS wiki!
 
 [Adding Projects Using CMake](https://github.com/anl-tracc/polaris/wiki/Adding Projects Using CMake)
 
+####Using the Fixed Demand Traffic Simulator
+
+[Getting Sample Data](https://github.com/anl-tracc/polaris/wiki/Getting Sample Data)
+
+[The Scenario File](https://github.com/anl-tracc/polaris/wiki/The Scenario File)
+
 ####About the Framework
 
 [Framework Layout](https://github.com/anl-tracc/polaris/wiki/Framework Layout)
