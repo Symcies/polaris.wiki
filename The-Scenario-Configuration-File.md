@@ -71,5 +71,4 @@ Let's take a look at the scenario.json file which was contained in the sample da
 	"maximum_flow_rate_constraints_enforced" : true,
 	"vehicle_taking_action" : false
 }
-
 ```
