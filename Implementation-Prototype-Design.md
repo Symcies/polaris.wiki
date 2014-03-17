@@ -1,4 +1,4 @@
-When perusing the existing POLARIS source code, you will likely find a peculiar way of structuring classes which is used throughout the code. We call this the implementation-prototype pattern. Like all the other style guidelines, following this pattern is optional, but we have found it useful and recommend it for developing extensible and modular code.
+When perusing the existing POLARIS source code, you will likely find a peculiar way of structuring classes which is used throughout the code. We call this the implementation-prototype pattern. Like all the other style guidelines, following this pattern is optional, but we have found it useful and recommend it where appropriate for developing extensible and modular code.
 
 ###Layout
 A conventional interface looks something like this:
