@@ -1,6 +1,14 @@
 Welcome to the POLARIS wiki!
 
-####First Steps
+####Using the Fixed Demand Traffic Simulator
+
+[Getting The Application](https://github.com/anl-tracc/polaris/wiki/Getting The Application)
+
+[Using the Application](https://github.com/anl-tracc/polaris/wiki/Using the Application)
+
+[The Scenario Configuration File](https://github.com/anl-tracc/polaris/wiki/The Scenario Configuration File)
+
+####First Steps For Developers
 
 [Getting Started](https://github.com/anl-tracc/polaris/wiki/Getting Started)
 
@@ -9,14 +17,6 @@ Welcome to the POLARIS wiki!
 [Visualizing Your Agent](https://github.com/anl-tracc/polaris/wiki/Visualizing Your Agent)
 
 [Adding Projects Using CMake](https://github.com/anl-tracc/polaris/wiki/Adding Projects Using CMake)
-
-####Using the Fixed Demand Traffic Simulator
-
-[Getting The Application](https://github.com/anl-tracc/polaris/wiki/Getting The Application)
-
-[Using the Application](https://github.com/anl-tracc/polaris/wiki/Using the Application)
-
-[The Scenario Configuration File](https://github.com/anl-tracc/polaris/wiki/The Scenario Configuration File)
 
 ####About the Framework
 
