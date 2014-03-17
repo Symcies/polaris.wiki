@@ -6,4 +6,4 @@ This guide will cover the basics of how you can get a copy of the POLARIS Fixed 
 1. Double click the "Install.bat" file to install the application, this will take a few minutes
 1. Double click the "Run.bat" file to run the application
 
-===Next===
+===Next
