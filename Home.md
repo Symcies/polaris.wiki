@@ -12,7 +12,9 @@ Welcome to the POLARIS wiki!
 
 ####Using the Fixed Demand Traffic Simulator
 
-[Getting Sample Data](https://github.com/anl-tracc/polaris/wiki/Getting Sample Data)
+[Getting The Application](https://github.com/anl-tracc/polaris/wiki/Getting The Application)
+
+[Using the Application](https://github.com/anl-tracc/polaris/wiki/Using the Application)
 
 [The Scenario Configuration File](https://github.com/anl-tracc/polaris/wiki/The Scenario Configuration File)
 
