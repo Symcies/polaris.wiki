@@ -4,7 +4,7 @@ Welcome to the POLARIS Wiki!
 
 [YouTube Videos About POLARIS](http://www.youtube.com/playlist?list=PLmGCy4Mz0osyDXhbKqzC12aj4zHY5-t2i)
 
-####Using the Fixed Demand Traffic Simulator
+####The Fixed Demand Traffic Simulator
 
 [Getting The Application](https://github.com/anl-tracc/polaris/wiki/Getting The Application)
 
