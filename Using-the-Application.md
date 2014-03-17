@@ -1,3 +1,5 @@
+####Media
+
 The best introduction to using the fixed demand simulator can be found on the following YouTube videos
 
 [GUI Overview](http://www.youtube.com/watch?v=6a6E8n0fZkY&list=PLmGCy4Mz0osyDXhbKqzC12aj4zHY5-t2i&index=4)
