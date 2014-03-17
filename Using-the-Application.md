@@ -8,3 +8,5 @@ The best introduction to using the fixed demand simulator can be found on the fo
 
 
 ####Next
+
+[The Scenario Configuration File](https://github.com/anl-tracc/polaris/wiki/The Scenario Configuration File)
