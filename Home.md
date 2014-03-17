@@ -2,7 +2,7 @@ Welcome to the POLARIS Wiki!
 
 ####Media
 
-[YouTube Videos About POLARIS (External Website)](http://www.youtube.com/playlist?list=PLmGCy4Mz0osyDXhbKqzC12aj4zHY5-t2i)
+[YouTube Videos About POLARIS](http://www.youtube.com/playlist?list=PLmGCy4Mz0osyDXhbKqzC12aj4zHY5-t2i)
 
 ####The Fixed Demand Traffic Simulator
 
