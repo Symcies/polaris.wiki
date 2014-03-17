@@ -1,4 +1,4 @@
-Welcome to the POLARIS wiki!
+Welcome to the POLARIS Wiki!
 
 ####Using the Fixed Demand Traffic Simulator
 
