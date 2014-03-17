@@ -7,3 +7,5 @@ This guide will cover the basics of how you can get a copy of the POLARIS Fixed 
 1. Double click the "Run.bat" file to run the application
 
 ####Next
+
+[Using the Application](https://github.com/anl-tracc/polaris/wiki/Using the Application)
