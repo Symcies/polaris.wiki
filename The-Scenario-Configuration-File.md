@@ -58,6 +58,6 @@ These are the majority of configuration options for the fixed demand model, here
 
 **ramp_metering_flag:** whether to enable ramp meters or not
 
-**information_compliance_rate_mean:** what percentage of travelers respond to the ITS warnings
+**information_compliance_rate_mean:** what average percentage of travelers respond to the ITS warnings
 
-**information_compliance_rate_standard_deviation:**
+**information_compliance_rate_standard_deviation:** standard deviation for information_compliance_rate_mean
