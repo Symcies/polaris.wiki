@@ -1,5 +1,7 @@
 Welcome to the POLARIS Wiki!
 
+[Getting The Application](https://github.com/anl-tracc/polaris/wiki/Getting The Application)
+
 ####Using the Fixed Demand Traffic Simulator
 
 [Getting The Application](https://github.com/anl-tracc/polaris/wiki/Getting The Application)
