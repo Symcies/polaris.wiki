@@ -273,7 +273,7 @@ int main()
 }
 ```
 
-Next we can compile. The output executable is located in the build\bin\CONFIGURATION within the build folder. POLARIS depends on a number of dlls which need to be known, so before we can run, it is usually handy to create a quick batch shell which shows where the dependencies are located - here is the one I use from the bin directory:
+Next we can compile. A couple of other projects need to be built before this one can. Fortunately, this is easy to do. First, right click on the IO library and click build; Next, right click on the Antares library and click build. Now, you should be able to right click on the Test_Application project and click build. The output executable is located in the build\bin\CONFIGURATION within the build folder. POLARIS depends on a number of dlls which need to be known, so before we can run, it is usually handy to create a quick batch shell which shows where the dependencies are located - here is the one I use from the bin directory:
 
 ```batch
 @echo off
