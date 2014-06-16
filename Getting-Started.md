@@ -12,5 +12,7 @@ This guide will cover the basics of how you can get a copy of the POLARIS source
  3. cmake -G "Visual Studio 10 Win64" -DCMAKE_CONFIGURATION_TYPES=Release;Debug ..
 1. Open Visual Studio and get started!
 
+Currently, POLARIS can only be compiled with a non-express version of Visual Studio 2010. We are in the process of ensuring compatibility for Visual Studio 2013 and GCC.
+
 ####Next
 [Building Your First Agent](https://github.com/anl-tracc/polaris/wiki/Building Your First Agent)
